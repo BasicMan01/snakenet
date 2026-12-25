@@ -1,4 +1,4 @@
-const Observable = require('../classes/observable.js');
+import Observable from '../classes/observable.js';
 
 class View extends Observable {
 	constructor() {
@@ -289,4 +289,4 @@ class View extends Observable {
 	}
 }
 
-module.exports = View;
+export default View;

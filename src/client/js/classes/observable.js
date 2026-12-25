@@ -20,4 +20,4 @@ class Observable {
 	}
 }
 
-module.exports = Observable;
+export default Observable;

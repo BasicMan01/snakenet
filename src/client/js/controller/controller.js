@@ -1,6 +1,6 @@
-const io = require('socket.io-client');
+import { io } from 'socket.io-client';
 
-const View = require('../view/view.js');
+import View from '../view/view.js';
 
 class Controller {
 	constructor() {
@@ -34,7 +34,7 @@ class Controller {
 
 		this.view.showErrorMessage('Connect...');
 
-		this.socket = io('http://' + args.ip + ':' + process.env.SERVER_PORT, {
+		this.socket = io('http://' + args.ip + ':' + import.meta.env.SERVER_PORT, {
 			reconnection: false,
 			transports: ['websocket']
 		});
@@ -131,4 +131,4 @@ class Controller {
 	}
 }
 
-module.exports = Controller;
+export default Controller;

@@ -1,6 +1,6 @@
 ---
 name: build-verify
-description: Use after any change to verify the Snakenet project still builds and runs. Covers building the client bundle with webpack, starting the Socket.IO server, and confirming the client-server handshake. Do not use for writing features - only for verification.
+description: Use after any change to verify the Snakenet project still builds and runs. Covers building the client bundle with Vite, starting the Socket.IO server, and confirming the client-server handshake. Do not use for writing features - only for verification.
 ---
 
 # Build & Verify Workflow
@@ -31,10 +31,10 @@ The client must be rebuilt whenever `src/client/**` changes; `client/` is genera
 npm run build-prod
 ```
 
-- Expect `client/js/app.js`, `client/index.html`, `client/css/global.css` to be produced/updated from `src/client/*` (`webpack.config.js` uses `copy-webpack-plugin`).
-- `npm run build-dev` produces the non-minified bundle for development.
-- The build reads `.env` (`SERVER_PORT`, see "Port configuration" in `AGENTS.md`) and inlines it into the bundle; a missing/invalid `.env` aborts the build with `.env not readable, copy .env.template to .env` or `SERVER_PORT in .env must be an integer between 1 and 65535`.
-- Never edit `client/` by hand; only the webpack output matters.
+- Expect `client/index.html`, `client/assets/index-*.js` and `client/assets/index-*.css` to be produced/updated from `src/client/*` (`vite.config.mjs` uses `root: 'src/client'`, `base: './'` and `build.outDir: '../../client'` with `emptyOutDir: true`).
+- `npm run build-dev` produces the non-minified bundle with sourcemap for development.
+- The build reads `.env` (`SERVER_PORT`, see "Port configuration" in `AGENTS.md`) and inlines it into the bundle via `import.meta.env.SERVER_PORT`; a missing/invalid `.env` aborts the build with `.env not readable, copy .env.template to .env` or `SERVER_PORT in .env must be an integer between 1 and 65535`.
+- Never edit `client/` by hand; only the Vite output matters.
 
 ### 3. Start the server
 

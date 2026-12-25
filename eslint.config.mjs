@@ -14,6 +14,16 @@ export default tseslint.config(
 		}
 	},
 	{
+		files: ['src/client/**/*.js'],
+		languageOptions: {
+			ecmaVersion: 2022,
+			sourceType: 'module',
+			globals: {
+				...globals.browser
+			}
+		}
+	},
+	{
 		files: ['**/*.ts'],
 		extends: [js.configs.recommended, ...tseslint.configs.recommended],
 		rules: {
