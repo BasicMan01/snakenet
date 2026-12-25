@@ -89,6 +89,12 @@ class View extends Observable {
 		});
 
 		window.addEventListener('keydown', (event) => {
+			const target = event.target;
+
+			if (target && (target.isContentEditable || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+				return;
+			}
+
 			switch (event.key) {
 				case ' ': {
 					this.emit('sendStartAction');

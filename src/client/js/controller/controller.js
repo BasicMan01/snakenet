@@ -103,30 +103,58 @@ class Controller {
 	}
 
 	sendDirectionAction(args) {
+		if (!this.socket) {
+			return;
+		}
+
 		this.socket.emit('SN_CLIENT_DIRECTION', args.keyCode);
 	}
 
 	sendPauseAction() {
+		if (!this.socket) {
+			return;
+		}
+
 		this.socket.emit('SN_CLIENT_PAUSE', 1);
 	}
 
 	sendStartAction() {
+		if (!this.socket) {
+			return;
+		}
+
 		this.socket.emit('SN_CLIENT_START', 1);
 	}
 
 	sendChatMessageAction(args) {
+		if (!this.socket) {
+			return;
+		}
+
 		this.socket.emit('SN_CLIENT_CHAT_MESSAGE', args.message);
 	}
 
 	loadOptionsAction() {
+		if (!this.socket) {
+			return;
+		}
+
 		this.socket.emit('SN_CLIENT_OPTIONS_LOAD');
 	}
 
 	saveOptionsAction(args) {
+		if (!this.socket) {
+			return;
+		}
+
 		this.socket.emit('SN_CLIENT_OPTIONS_SAVE', JSON.stringify(args));
 	}
 
 	resetPointsAction() {
+		if (!this.socket) {
+			return;
+		}
+
 		this.socket.emit('SN_CLIENT_RESET_POINTS');
 	}
 }
